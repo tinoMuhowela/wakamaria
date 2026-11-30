@@ -1,4 +1,5 @@
 import './App.css'
+import PredictionCard from './components/PredictionCard'
 
 function App() {
   return (
@@ -33,43 +34,32 @@ function App() {
 
         <section className="content-grid">
           <div className="feed">
-            <div className="section-heading">
-              <h2>Today's Predictions</h2>
-              <span>Explore what the community is backing</span>
-            </div>
+  <div className="section-heading">
+    <h2>Today's Predictions</h2>
+    <span>Explore what the community is backing</span>
+  </div>
 
-            <article className="prediction-card">
-              <div className="tipster">
-                <div className="avatar">JM</div>
-                <div>
-                  <strong>JohnM</strong>
-                  <small>@johnm_tips · 2 hours ago</small>
-                </div>
-              </div>
+  <PredictionCard
+    username="JohnM"
+    handle="@johnm_tips"
+    timeAgo="2 hours ago"
+    odds={4.85}
+    selections={5}
+  />
 
-              <div className="prediction-details">
-                <div>
-                  <small>TOTAL ODDS</small>
-                  <strong>4.85</strong>
-                </div>
-                <div>
-                  <small>SELECTIONS</small>
-                  <strong>5</strong>
-                </div>
-                <div>
-                  <small>STATUS</small>
-                  <strong className="live-status">Upcoming</strong>
-                </div>
-              </div>
+  <PredictionCard
+  username="FootballKing"
+  handle="@footballking"
+  timeAgo="35 minutes ago"
+  odds={8.20}
+  selections={7}
+/>
 
-              <button className="view-btn">View prediction</button>
-            </article>
-
-            <div className="empty-card">
-              <h3>More predictions coming soon</h3>
-              <p>Be among the first to share your predictions.</p>
-            </div>
-          </div>
+  <div className="empty-card">
+    <h3>More predictions coming soon</h3>
+    <p>Be among the first to share your predictions.</p>
+  </div>
+</div>
 
           <aside className="sidebar">
             <div className="side-card">
