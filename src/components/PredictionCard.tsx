@@ -1,4 +1,7 @@
 
+import { useState } from 'react'
+import PredictionDetails from './PredictionDetails'
+import type { MatchSelection } from './PredictionDetails'
 
 type PredictionCardProps = {
   username: string
@@ -6,6 +9,7 @@ type PredictionCardProps = {
   timeAgo: string
   odds: number
   selections: number
+  matches: MatchSelection[]
 }
 
 function PredictionCard({
@@ -14,7 +18,10 @@ function PredictionCard({
   timeAgo,
   odds,
   selections,
+  matches,
 }: PredictionCardProps) {
+  const [showDetails, setShowDetails] = useState(false)
+
   return (
     <article className="prediction-card">
       <div className="tipster">
@@ -31,7 +38,7 @@ function PredictionCard({
       <div className="prediction-details">
         <div>
           <small>TOTAL ODDS</small>
-          <strong>{odds}</strong>
+          <strong>{odds.toFixed(2)}</strong>
         </div>
 
         <div>
@@ -45,7 +52,14 @@ function PredictionCard({
         </div>
       </div>
 
-      <button className="view-btn">View prediction</button>
+      <button
+        className="view-btn"
+        onClick={() => setShowDetails(!showDetails)}
+      >
+        {showDetails ? 'Hide prediction' : 'View prediction'}
+      </button>
+
+      {showDetails && <PredictionDetails matches={matches} />}
     </article>
   )
 }

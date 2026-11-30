@@ -1,7 +1,35 @@
 import './App.css'
 import PredictionCard from './components/PredictionCard'
+import type { MatchSelection } from './components/PredictionDetails'
 
 function App() {
+  const johnMatches: MatchSelection[] = [
+  {
+    id: 1,
+    homeTeam: 'Arsenal',
+    awayTeam: 'Chelsea',
+    market: 'Over 1.5 Goals',
+    odds: 1.45,
+    kickoff: 'Today, 18:30',
+  },
+  {
+    id: 2,
+    homeTeam: 'Real Madrid',
+    awayTeam: 'Sevilla',
+    market: 'Real Madrid Win',
+    odds: 1.60,
+    kickoff: 'Today, 21:00',
+  },
+  {
+    id: 3,
+    homeTeam: 'Inter Milan',
+    awayTeam: 'Napoli',
+    market: 'Both Teams to Score',
+    odds: 1.80,
+    kickoff: 'Today, 20:45',
+  },
+]
+
   return (
     <div className="app">
       <header className="navbar">
@@ -39,20 +67,22 @@ function App() {
     <span>Explore what the community is backing</span>
   </div>
 
-  <PredictionCard
-    username="JohnM"
-    handle="@johnm_tips"
-    timeAgo="2 hours ago"
-    odds={4.85}
-    selections={5}
-  />
-
+ <PredictionCard
+  username="JohnM"
+  handle="@johnm_tips"
+  timeAgo="2 hours ago"
+  odds={4.85}
+  selections={3}
+  matches={johnMatches}
+/>
   <PredictionCard
   username="FootballKing"
   handle="@footballking"
   timeAgo="35 minutes ago"
   odds={8.20}
   selections={7}
+   matches={johnMatches}
+  
 />
 
   <div className="empty-card">
