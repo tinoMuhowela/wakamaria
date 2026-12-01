@@ -1,32 +1,76 @@
 import './App.css'
 import PredictionCard from './components/PredictionCard'
 import type { MatchSelection } from './components/PredictionDetails'
+import BottomNavigation from './components/BottomNavigation'
 
 function App() {
-  const johnMatches: MatchSelection[] = [
+ type Prediction = {
+  id: number
+  username: string
+  handle: string
+  timeAgo: string
+  odds: number
+  matches: MatchSelection[]
+}
+
+const predictions: Prediction[] = [
   {
     id: 1,
-    homeTeam: 'Arsenal',
-    awayTeam: 'Chelsea',
-    market: 'Over 1.5 Goals',
-    odds: 1.45,
-    kickoff: 'Today, 18:30',
+    username: 'JohnM',
+    handle: '@johnm_tips',
+    timeAgo: '2 hours ago',
+    odds: 4.85,
+    matches: [
+      {
+        id: 1,
+        homeTeam: 'Arsenal',
+        awayTeam: 'Chelsea',
+        market: 'Over 1.5 Goals',
+        odds: 1.45,
+        kickoff: 'Today, 18:30',
+      },
+      {
+        id: 2,
+        homeTeam: 'Real Madrid',
+        awayTeam: 'Sevilla',
+        market: 'Real Madrid Win',
+        odds: 1.60,
+        kickoff: 'Today, 21:00',
+      },
+      {
+        id: 3,
+        homeTeam: 'Inter Milan',
+        awayTeam: 'Napoli',
+        market: 'Both Teams to Score',
+        odds: 1.80,
+        kickoff: 'Today, 20:45',
+      },
+    ],
   },
   {
     id: 2,
-    homeTeam: 'Real Madrid',
-    awayTeam: 'Sevilla',
-    market: 'Real Madrid Win',
-    odds: 1.60,
-    kickoff: 'Today, 21:00',
-  },
-  {
-    id: 3,
-    homeTeam: 'Inter Milan',
-    awayTeam: 'Napoli',
-    market: 'Both Teams to Score',
-    odds: 1.80,
-    kickoff: 'Today, 20:45',
+    username: 'FootballKing',
+    handle: '@footballking',
+    timeAgo: '35 minutes ago',
+    odds: 8.20,
+    matches: [
+      {
+        id: 1,
+        homeTeam: 'Barcelona',
+        awayTeam: 'Atletico Madrid',
+        market: 'Barcelona Win',
+        odds: 1.90,
+        kickoff: 'Today, 19:00',
+      },
+      {
+        id: 2,
+        homeTeam: 'Liverpool',
+        awayTeam: 'Newcastle',
+        market: 'Over 2.5 Goals',
+        odds: 1.75,
+        kickoff: 'Today, 21:00',
+      },
+    ],
   },
 ]
 
@@ -67,24 +111,17 @@ function App() {
     <span>Explore what the community is backing</span>
   </div>
 
- <PredictionCard
-  username="JohnM"
-  handle="@johnm_tips"
-  timeAgo="2 hours ago"
-  odds={4.85}
-  selections={3}
-  matches={johnMatches}
-/>
+ {predictions.map((prediction) => (
   <PredictionCard
-  username="FootballKing"
-  handle="@footballking"
-  timeAgo="35 minutes ago"
-  odds={8.20}
-  selections={7}
-   matches={johnMatches}
-  
-/>
-
+    key={prediction.id}
+    username={prediction.username}
+    handle={prediction.handle}
+    timeAgo={prediction.timeAgo}
+    odds={prediction.odds}
+    selections={prediction.matches.length}
+    matches={prediction.matches}
+  />
+))}
   <div className="empty-card">
     <h3>More predictions coming soon</h3>
     <p>Be among the first to share your predictions.</p>
@@ -104,6 +141,7 @@ function App() {
           </aside>
         </section>
       </main>
+       <BottomNavigation />
     </div>
   )
 }
